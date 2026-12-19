@@ -1,0 +1,4 @@
+# Your real Wi-Fi settings stay on your PC
+wifi_secrets.h
+wifi_secrets*.bak
+*.bak

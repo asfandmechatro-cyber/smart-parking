@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Parking - Project Showcase Poster</title>
+<style>
+  @page { size: 1123px 1587px; margin: 0; }
+  :root { --bg:#f6f8fc; --panel:#ffffff; --line:#dbe2ef; --text:#152033; --muted:#556079; --a:#0b9a6a; --b:#0284c7; --rsv:#e11d74; --warn:#d97706; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1123px; height:1587px; background:var(--bg); color:var(--text);
+    font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .poster { position:relative; width:1123px; height:1587px; overflow:hidden; padding:40px 64px 40px;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(2,132,199,.10), transparent 60%),
+      radial-gradient(700px 500px at -5% 35%, rgba(11,154,106,.09), transparent 60%),
+      var(--bg); }
+  .top { display:flex; justify-content:space-between; align-items:center; font:700 15px/1 ui-monospace,Consolas,monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  .top b { color:var(--a); font-weight:700; }
+  h1 { margin-top:26px; font-size:122px; line-height:.92; font-weight:900; letter-spacing:-.045em; }
+  h1 span { display:block; background:linear-gradient(90deg,var(--a),var(--b)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tag { margin-top:14px; max-width:980px; font-size:28px; line-height:1.3; color:#2a364d; font-weight:500; }
+  .tag em { font-style:normal; color:var(--a); font-weight:700; }
+  .scene { margin-top:26px; background:var(--panel); border:1px solid var(--line); border-radius:22px; padding:12px; }
+  .scene svg { display:block; width:100%; height:auto; }
+  .cols { margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:20px 24px; }
+  h2 { font:700 15px/1 ui-monospace,Consolas,monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--a); margin-bottom:10px; }
+  .box p { color:#2a364d; font-size:18px; line-height:1.4; }
+  .steps { margin-top:24px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .step { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px 18px 18px; }
+  .step i { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,var(--a),var(--b)); color:#ffffff; font:900 17px/1 system-ui; font-style:normal; margin-bottom:8px; }
+  .step b { display:block; font-size:20px; margin-bottom:2px; }
+  .step span { color:var(--muted); font-size:15px; line-height:1.4; display:block; }
+  .feat { margin-top:24px; display:grid; grid-template-columns:1.15fr .85fr; gap:18px; }
+  ul { list-style:none; }
+  li { position:relative; padding-left:28px; margin-bottom:8px; font-size:18px; color:#2a364d; }
+  li::before { content:""; position:absolute; left:0; top:7px; width:12px; height:12px; border-radius:50%; background:var(--a); box-shadow:none; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; }
+  .chip { padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:#eef2f9; font-size:16px; font-weight:600; }
+  .chip small { color:var(--muted); font-weight:500; }
+  .team { margin-top:24px; display:grid; grid-template-columns:repeat(3,1fr) 250px; gap:16px; align-items:stretch; }
+  .who { background:var(--panel); border:1px solid var(--line); border-top:5px solid var(--m); border-radius:20px; padding:18px 20px; display:flex; gap:14px; align-items:center; }
+  .who .bd { flex:none; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; font:900 20px/1 system-ui; color:#ffffff; background:linear-gradient(135deg,var(--m),var(--m2)); }
+  .who b { display:block; font-size:20px; line-height:1.15; }
+  .who span { color:var(--m); font:700 14px/1 ui-monospace,Consolas,monospace; letter-spacing:.12em; text-transform:uppercase; display:block; margin-top:6px; }
+  .try { background:linear-gradient(135deg,rgba(61,255,158,.16),rgba(56,189,248,.16)); border:1px solid var(--a); border-radius:20px; padding:16px 18px; display:flex; align-items:center; gap:14px; }
+  .try .qr { flex:none; width:96px; height:96px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px; }
+  .try .qr img { width:100%; height:100%; display:block; }
+  .try .qr.off { display:none; }
+  .try b { display:block; font-size:18px; line-height:1.2; }
+  .try span { font:600 14px/1.3 ui-monospace,Consolas,monospace; color:var(--a); display:block; margin-top:6px; }
+  .foot { position:absolute; left:64px; right:64px; bottom:30px; display:flex; justify-content:space-between; color:var(--muted); font:600 14px/1 ui-monospace,Consolas,monospace; letter-spacing:.12em; text-transform:uppercase; }
+.box, .step, .who, .scene { box-shadow:0 8px 22px -14px rgba(30,50,90,.35); }
+  .gate i { box-shadow:none; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="top"><span><b>Air University</b> &nbsp;/&nbsp; Mechatronics &amp; ICT</span><span>Project Showcase 2026</span></div>
+
+  <h1>SMART<span>PARKING</span></h1>
+  <p class="tag">A parking lot that <em>knows which bays are free</em> and opens the gate for you.</p>
+
+  <div class="scene">
+    <svg viewBox="0 0 1000 366" role="img" aria-label="Top-down diagram: a car approaches a servo gate; four parking bays with sensors, one free, one reserved, one full, one free">
+      <defs>
+        <pattern id="dash" width="28" height="4" patternUnits="userSpaceOnUse"><rect width="14" height="4" fill="#b9c4da"/></pattern>
+        <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect x="0" y="262" width="1000" height="118" fill="#eef2f9"/>
+      <rect x="0" y="318" width="1000" height="4" fill="url(#dash)"/>
+
+      <!-- LCD -->
+      <rect x="20" y="22" width="240" height="92" rx="10" fill="#0c3a2a" stroke="#3dff9e" stroke-width="2"/>
+      <text x="38" y="58" font-family="Consolas,monospace" font-size="24" fill="#3dff9e">Free slots: 2/4</text>
+      <text x="38" y="92" font-family="Consolas,monospace" font-size="24" fill="#3dff9e">1:- 2:X 3:X 4:-</text>
+      <text x="20" y="138" font-family="Consolas,monospace" font-size="14" fill="#556079" letter-spacing="2">16X2 LCD</text>
+
+      <!-- gate -->
+      <rect x="318" y="262" width="22" height="64" rx="5" fill="#152033"/>
+      <line x1="329" y1="272" x2="372" y2="150" stroke="#d97706" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+      <text x="316" y="244" text-anchor="end" font-family="Consolas,monospace" font-size="14" fill="#556079" letter-spacing="2">SERVO GATE</text>
+
+      <!-- before / after IR -->
+      <circle cx="238" cy="292" r="9" fill="#0284c7" filter="url(#glow)"/>
+      <circle cx="426" cy="292" r="9" fill="#0284c7" filter="url(#glow)"/>
+      <text x="200" y="352" font-family="Consolas,monospace" font-size="13" fill="#0284c7" letter-spacing="1.5">IR BEFORE</text>
+      <text x="394" y="352" font-family="Consolas,monospace" font-size="13" fill="#0284c7" letter-spacing="1.5">IR AFTER</text>
+
+      <!-- car on the road -->
+      <g transform="translate(70,278)">
+        <rect width="128" height="56" rx="16" fill="#1e2b4d"/>
+        <rect x="74" y="8" width="38" height="40" rx="8" fill="#7da0e0"/>
+        <rect x="16" y="8" width="40" height="40" rx="8" fill="#a9c0f0"/>
+        <circle cx="30" cy="2" r="7" fill="#0b1220"/><circle cx="98" cy="2" r="7" fill="#0b1220"/>
+        <circle cx="30" cy="54" r="7" fill="#0b1220"/><circle cx="98" cy="54" r="7" fill="#0b1220"/>
+      </g>
+
+      <!-- bays -->
+      <g font-family="Consolas,monospace" font-size="16" letter-spacing="2" text-anchor="middle">
+        <rect x="500" y="44" width="110" height="200" rx="14" fill="none" stroke="#0b9a6a" stroke-width="3" stroke-dasharray="10 8"/>
+        <text x="555" y="150" fill="#0b9a6a">FREE</text>
+        <rect x="628" y="44" width="110" height="200" rx="14" fill="rgba(225,29,116,.07)" stroke="#e11d74" stroke-width="3" stroke-dasharray="10 8"/>
+        <text x="683" y="150" fill="#e11d74">RESERVED</text>
+        <rect x="756" y="44" width="110" height="200" rx="14" fill="none" stroke="#e11d74" stroke-width="3"/>
+        <g transform="translate(776,70)"><rect width="70" height="150" rx="18" fill="#1e2b4d"/><rect x="10" y="22" width="50" height="34" rx="8" fill="#7da0e0"/><rect x="10" y="94" width="50" height="30" rx="8" fill="#a9c0f0"/></g>
+        <rect x="884" y="44" width="110" height="200" rx="14" fill="none" stroke="#0b9a6a" stroke-width="3" stroke-dasharray="10 8"/>
+        <text x="939" y="150" fill="#0b9a6a">FREE</text>
+        <g fill="#0284c7" filter="url(#glow)"><circle cx="555" cy="262" r="8"/><circle cx="683" cy="262" r="8"/><circle cx="811" cy="262" r="8"/><circle cx="939" cy="262" r="8"/></g>
+        <g fill="#0b1020"><circle cx="555" cy="30" r="14" fill="#152033"/><circle cx="683" cy="30" r="14" fill="#152033"/><circle cx="811" cy="30" r="14" fill="#152033"/><circle cx="939" cy="30" r="14" fill="#152033"/></g>
+        <g fill="#f1f5ff" font-size="15" letter-spacing="0"><text x="555" y="35">1</text><text x="683" y="35">2</text><text x="811" y="35">3</text><text x="939" y="35">4</text></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h2>The problem</h2>
+      <p>Drivers can't tell which bays are free until they get there, and a gate that stays closed or open all day doesn't manage the lot at all.</p>
+    </div>
+    <div class="box">
+      <h2>Our solution</h2>
+      <p>An ESP32-S3 watches every bay and both sides of the gate. It opens the barrier only when there is room, and tells drivers on an LCD and a website.</p>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><i>1</i><b>Sense</b><span>IR sensors detect a car in each bay and at both sides of the gate.</span></div>
+    <div class="step"><i>2</i><b>Decide</b><span>The gate opens only if a slot is free, and closes after the car has passed.</span></div>
+    <div class="step"><i>3</i><b>Show</b><span>The LCD shows free slots; a web page shows live status over Wi-Fi.</span></div>
+    <div class="step"><i>4</i><b>Reserve</b><span>A driver books a slot online and the lot marks it as full.</span></div>
+  </div>
+
+  <div class="feat">
+    <div class="box">
+      <h2>Features</h2>
+      <ul>
+        <li>Live bay status on the LCD and the website</li>
+        <li>Automatic servo gate: open on arrival, close after passing</li>
+        <li>Reserved bays shown as full to everyone</li>
+        <li>Parking keeps working even if Wi-Fi is down</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Built with</h2>
+      <div class="chips">
+        <span class="chip">ESP32-S3</span>
+        <span class="chip">6 <small>x</small> IR sensors</span>
+        <span class="chip">SG90 servo</span>
+        <span class="chip">16x2 I2C LCD</span>
+        <span class="chip">Arduino C++</span>
+        <span class="chip">Wi-Fi web server</span>
+        <span class="chip">HTML / CSS / JS</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="team">
+    <div class="who" style="--m:#0b9a6a;--m2:#0284c7"><div class="bd">AA</div><div><b>Asfand Amir</b><span>Testing</span></div></div>
+    <div class="who" style="--m:#c2410c;--m2:#b45309"><div class="bd">ZA</div><div><b>Muhammad Zain Adil</b><span>Software</span></div></div>
+    <div class="who" style="--m:#e11d74;--m2:#d97706"><div class="bd">AS</div><div><b>Ali Shahram</b><span>Hardware</span></div></div>
+    <div class="try">
+      <div class="qr off" id="qrbox"><img src="qr.svg" alt="QR code to the project website" onload="document.getElementById('qrbox').classList.remove('off')"></div>
+      <div><b>See it live</b><span>jugaadlabs<br>.netlify.app</span></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Air University</span><span>Smart Parking &middot; ESP32-S3 Mechatronics &amp; ICT</span></div>
+</div>
+</body>
+</html>

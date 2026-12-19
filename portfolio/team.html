@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Parking Team | Air University</title>
+<meta name="description" content="Asfand Amir, Muhammad Zain Adil and Ali Shahram - the Air University team behind Smart Parking, an ESP32-S3 mechatronics and ICT project.">
+<style>
+  :root { --bg:#0c0e13; --card:#14171f; --line:#262b38; --text:#eef1f7; --muted:#9ba3b4; --c1:#3dff9e; --c2:#e8602c; --c3:#ff5fa2; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header.nav { position:sticky; top:0; z-index:10; background:rgba(12,14,19,.88); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  header.nav .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .brand { font-weight:800; text-decoration:none; }
+  .dots { display:inline-flex; gap:4px; margin-right:10px; vertical-align:middle; }
+  .dots i { width:10px; height:10px; border-radius:50%; display:block; }
+  .dots i:nth-child(1) { background:var(--c1); } .dots i:nth-child(2) { background:var(--c2); } .dots i:nth-child(3) { background:var(--c3); }
+  nav a { color:var(--muted); text-decoration:none; margin-left:22px; font-size:14px; }
+  nav a:hover, nav a:focus-visible { color:var(--text); }
+  .hero { padding:88px 24px 64px; }
+  .eyebrow { color:var(--muted); font:600 13px/1 ui-monospace,Consolas,monospace; letter-spacing:.14em; text-transform:uppercase; }
+  h1 { font-size:clamp(40px,7vw,76px); line-height:1.04; margin:16px 0; letter-spacing:-.03em; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { color:var(--muted); font-size:19px; max-width:36em; margin:0 0 28px; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:12px; font-weight:600; text-decoration:none; border:1px solid var(--line); }
+  .btn.primary { background:var(--text); color:var(--bg); border-color:var(--text); }
+  .btn:hover, .btn:focus-visible { filter:brightness(1.15); }
+  section { padding:64px 0; border-top:1px solid var(--line); }
+  h2 { font-size:30px; margin:0 0 8px; }
+  .sub { color:var(--muted); margin:0 0 32px; }
+  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .member { padding:28px 22px; text-align:center; border-top:4px solid var(--m); transition:transform .2s, border-color .2s; }
+  .member:hover, .member:focus-within { transform:translateY(-4px); border-color:var(--m); }
+  .badge { width:92px; height:92px; margin:0 auto 16px; border-radius:50%; display:grid; place-items:center; font-size:30px; font-weight:800; color:#0c0e13; background:linear-gradient(135deg,var(--m),var(--m2)); box-shadow:0 18px 40px -16px var(--m); }
+  .member strong { display:block; font-size:19px; }
+  .member .role { color:var(--muted); font-size:14px; margin-top:2px; }
+  .member .bio { margin:14px 0 0; color:var(--muted); font-size:15px; }
+  .member .acts { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:18px; }
+  .member .acts a { color:var(--m); border:1px solid var(--m); border-radius:999px; padding:6px 14px; font-size:14px; font-weight:600; text-decoration:none; }
+  .member .acts a:hover, .member .acts a:focus-visible { background:var(--m); color:#0c0e13; }
+  .project { display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center; }
+  .lot { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .slots { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .slot { height:84px; border-radius:10px; border:2px dashed var(--line); display:grid; place-items:center; font:600 12px ui-monospace,Consolas,monospace; color:var(--muted); }
+  .slot.full { border:2px solid var(--c3); color:var(--text); background:rgba(255,255,255,.04); }
+  .slot.rsv { border:2px solid var(--c1); color:var(--c1); }
+  .gate { position:relative; height:46px; margin-top:18px; border-top:2px solid var(--line); }
+  .gate i { position:absolute; left:8px; top:14px; width:46%; height:8px; border-radius:4px; background:var(--c1); transform-origin:left center; animation:arm 6s ease-in-out infinite; }
+  .gate b { position:absolute; left:0; top:6px; width:14px; height:26px; border-radius:4px; background:var(--line); }
+  .gate span { position:absolute; right:0; top:10px; font:12px ui-monospace,Consolas,monospace; color:var(--muted); }
+  @keyframes arm { 0%,35% { transform:rotate(0); } 50%,85% { transform:rotate(-70deg); } 100% { transform:rotate(0); } }
+  .steps { counter-reset:s; display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); padding:0; list-style:none; margin:0; }
+  .steps li { counter-increment:s; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .steps li::before { content:counter(s); display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--text); color:var(--bg); font-weight:800; margin-bottom:12px; }
+  .steps b { display:block; margin-bottom:4px; }
+  .steps span { color:var(--muted); font-size:15px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; }
+  .chip { padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-size:14px; }
+  footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:14px; }
+  :focus-visible { outline:2px solid var(--c1); outline-offset:3px; }
+  @media (max-width:760px) { .project { grid-template-columns:1fr; } nav a.opt { display:none; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .gate i, .member { animation:none; transition:none; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Smart Parking Team</a>
+    <nav aria-label="Sections">
+      <a href="#team">Team</a>
+      <a href="#project">Project</a>
+      <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#stack">Tech</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="eyebrow">Air University &bull; Mechatronics &bull; ICT</div>
+    <h1>Three students. One <em>smart parking lot.</em></h1>
+    <p class="lead">Asfand Amir, Muhammad Zain Adil and Ali Shahram designed, wired and programmed a parking system that senses free bays, opens a barrier for arriving cars and lets drivers reserve a slot from a website.</p>
+    <div class="btns">
+      <a class="btn primary" href="#team">Meet the team</a>
+      <a class="btn" href="https://jugaadlabs.netlify.app/" target="_blank" rel="noopener">Open the project site</a>
+    </div>
+  </div>
+
+  <section id="team"><div class="wrap">
+    <h2>Meet the team</h2>
+    <p class="sub">Who did what</p>
+    <div class="grid" id="members"></div>
+  </div></section>
+
+  <section id="project"><div class="wrap">
+    <h2>Smart Parking</h2>
+    <p class="sub">An ESP32-S3 mechatronics and ICT system built at Air University</p>
+    <div class="project">
+      <div>
+        <p>A small parking lot that knows which bays are free. Six IR sensors watch four parking slots and the two sides of the gate. A servo barrier opens for an arriving car when a bay is free and closes after it has passed. A 16x2 LCD shows the free slots, and the same information is on a website.</p>
+        <ul>
+          <li>Live slot status and manual gate control from any browser on the same Wi-Fi</li>
+          <li>Slot reservations from the website, shown as full on the LCD and the page</li>
+          <li>Runs on its own: parking keeps working even if Wi-Fi is down</li>
+        </ul>
+        <div class="btns"><a class="btn primary" href="https://jugaadlabs.netlify.app/" target="_blank" rel="noopener">Open the website</a></div>
+      </div>
+      <div class="lot" role="img" aria-label="Diagram of a four-slot parking lot with a servo gate">
+        <div class="slots"><div class="slot">FREE</div><div class="slot rsv">RSVD</div><div class="slot full">FULL</div><div class="slot">FREE</div></div>
+        <div class="gate"><b></b><i></i><span>servo gate</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">From sensor to screen</p>
+    <ol class="steps">
+      <li><b>Sense</b><span>IR sensors detect cars in each of the four bays and at both sides of the gate.</span></li>
+      <li><b>Decide</b><span>The ESP32-S3 opens the gate only if a slot is free, and closes it once the car has passed.</span></li>
+      <li><b>Show</b><span>The LCD shows free slots, and a web page shows live status over Wi-Fi.</span></li>
+      <li><b>Reserve</b><span>A driver books a slot on the website and the lot marks it as full.</span></li>
+    </ol>
+  </div></section>
+
+  <section id="stack"><div class="wrap">
+    <h2>Hardware and tools</h2>
+    <p class="sub">What we used</p>
+    <div class="chips">
+      <span class="chip">ESP32-S3</span><span class="chip">6 x IR obstacle sensors</span><span class="chip">SG90 servo gate</span><span class="chip">16x2 LCD (I2C)</span>
+      <span class="chip">Arduino C++</span><span class="chip">Wi-Fi web server</span><span class="chip">HTML / CSS / JavaScript</span><span class="chip">Netlify</span>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Asfand Amir, Muhammad Zain Adil and Ali Shahram &middot; Air University &middot; Smart Parking project</div></footer>
+
+<script>
+  const MEMBERS = [
+    { name: "Asfand Amir", page: "asfand-amir.html", initials: "AA", c1: "#3dff9e", c2: "#00d4ff",
+      role: "Testing", email: "asfandamir36@gmail.com",
+      bio: "Makes sure Smart Parking works when it matters. Asfand tests the sensors, the gate and the website together, from a car arriving to a slot being reserved, and tracks down what goes wrong." },
+    { name: "Muhammad Zain Adil", page: "muhammad-zain-adil.html", initials: "ZA", c1: "#e8602c", c2: "#b45309",
+      role: "Software", email: "Zainadil0908@gmail.com",
+      bio: "Writes the code that runs the lot. Zain programs the ESP32-S3 and builds the website that shows live slots and controls the gate over Wi-Fi." },
+    { name: "Ali Shahram", page: "ali-shahram.html", initials: "AS", c1: "#ff5fa2", c2: "#ffb347",
+      role: "Hardware", email: "alijewayka@gmail.com",
+      bio: "Builds the physical lot. Ali wires the ESP32-S3, the IR sensors, the servo gate and the LCD, and gets them all working together on real power." }
+  ];
+
+  const box = document.getElementById("members");
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  MEMBERS.forEach(m => {
+    const card = el("div", "card member");
+    card.style.setProperty("--m", m.c1);
+    card.style.setProperty("--m2", m.c2);
+    card.append(el("div", "badge", m.initials), el("strong", "", m.name));
+    if (m.role) card.append(el("div", "role", m.role));
+    if (m.bio) card.append(el("p", "bio", m.bio));
+    const acts = el("div", "acts");
+    const page = el("a", "", "Portfolio"); page.href = m.page; acts.append(page);
+    if (m.email) { const mail = el("a", "", "Email"); mail.href = "mailto:" + m.email; acts.append(mail); }
+    card.append(acts);
+    box.append(card);
+  });
+</script>
+</body>
+</html>
